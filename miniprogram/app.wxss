@@ -1,0 +1,7 @@
+/* 全局样式尽量少，页面样式在 pages/home/home.wxss */
+page {
+  background: #0a0a0a;
+  color: #f5f0e6;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", "Source Han Serif SC", serif;
+}

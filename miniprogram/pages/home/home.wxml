@@ -1,0 +1,156 @@
+<view class="page">
+
+  <!-- Header: black lacquer band with keyboard strip -->
+  <view class="header">
+    <text class="eyebrow">MAISON · CONCERT</text>
+    <text class="title serif">雅乐</text>
+    <text class="subtitle">SALON DE MUSIQUE · PIANO</text>
+    <view class="keyboard">
+      <view
+        wx:for="{{keys}}"
+        wx:key="id"
+        class="key {{item.black ? 'key-black' : 'key-white'}} {{performing ? 'key-on' : ''}}"
+        style="{{item.style}}"
+      ></view>
+    </view>
+  </view>
+
+  <!-- Status line -->
+  <view class="status">
+    <view class="dot {{connected ? 'dot-on' : ''}}"></view>
+    <text>{{connText}}</text>
+    <text class="sep">·</text>
+    <view class="dot {{boardOnline ? 'dot-on' : ''}}"></view>
+    <text>{{boardText}}</text>
+  </view>
+
+  <!-- Record and tonearm -->
+  <view class="stage">
+    <view class="record">
+      <view class="vinyl {{performing ? 'vinyl-on' : ''}}">
+        <view class="groove-ring groove-ring-outer"></view>
+        <view class="groove-ring groove-ring-inner"></view>
+        <view class="label">
+          <view class="label-ring"></view>
+          <text class="label-roman serif">{{cur.roman}}</text>
+          <text class="label-name serif">{{cur.composerEn}}</text>
+          <view class="spindle"></view>
+        </view>
+      </view>
+      <view class="sheen"></view>
+    </view>
+
+    <view class="arm {{performing ? 'arm-on' : ''}}">
+      <view class="arm-weight"></view>
+      <view class="arm-rod"></view>
+      <view class="arm-head"></view>
+      <view class="arm-base"></view>
+      <view class="arm-pivot"></view>
+    </view>
+  </view>
+
+  <!-- Programme card -->
+  <view class="card">
+    <view class="card-frame">
+      <view class="card-inner {{fading ? 'fade-out' : ''}}">
+        <text class="card-label">{{performing ? 'NOW PLAYING · 正在演奏' : 'PROGRAMME · 曲目单'}}</text>
+        <text class="card-roman serif">{{card.roman}}</text>
+        <text class="card-title serif">{{card.title}}</text>
+        <view class="card-composer-row">
+          <text class="card-composer serif">{{card.composer}}</text>
+          <text class="card-composer-en serif">{{card.composerEn}}</text>
+        </view>
+        <text class="card-year">{{card.year}}</text>
+        <view class="card-rule"></view>
+        <text class="card-note">{{card.note}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- Transport -->
+  <view class="transport">
+    <view class="t-side" bindtap="onPrev" hover-class="pressed" hover-stay-time="120">
+      <view class="tri-l"></view>
+      <view class="tri-l"></view>
+    </view>
+
+    <view class="t-main">
+      <view class="play-ring {{performing ? 'play-ring-on' : ''}}" bindtap="onTogglePlay" hover-class="pressed" hover-stay-time="120">
+        <view class="play-btn">
+          <view wx:if="{{performing}}" class="sq-stop"></view>
+          <view wx:else class="tri-play"></view>
+        </view>
+      </view>
+      <text class="play-caption serif">{{performing ? '休止' : '演奏'}}</text>
+    </view>
+
+    <view class="t-side" bindtap="onNext" hover-class="pressed" hover-stay-time="120">
+      <view class="tri-r"></view>
+      <view class="tri-r"></view>
+    </view>
+  </view>
+
+  <!-- Secondary controls (hardware only) -->
+  <view class="secondary">
+    <view class="pause {{capPause ? '' : 'dim'}}" bindtap="onPause" hover-class="pressed" hover-stay-time="120">
+      <text class="pause-zh">暂停</text>
+      <text class="pause-en">PAUSE</text>
+    </view>
+
+    <view class="volume">
+      <text class="vol-label">音量</text>
+      <view class="vol-btn {{capVolDown ? '' : 'dim'}}" bindtap="onVolDown" hover-class="pressed" hover-stay-time="120">
+        <text>−</text>
+      </view>
+      <view class="vol-bars {{capVolUp || capVolDown ? '' : 'dim'}}">
+        <view
+          wx:for="{{volBars}}"
+          wx:key="*this"
+          class="vol-bar {{item <= volLevel ? 'vol-bar-on' : ''}}"
+          style="height: {{10 + item * 5}}rpx;"
+        ></view>
+      </view>
+      <view class="vol-btn {{capVolUp ? '' : 'dim'}}" bindtap="onVolUp" hover-class="pressed" hover-stay-time="120">
+        <text>+</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- Staff divider -->
+  <view class="staff">
+    <view class="staff-line"></view>
+    <view class="staff-line"></view>
+    <view class="staff-line"></view>
+    <view class="staff-line"></view>
+    <view class="staff-line"></view>
+  </view>
+
+  <!-- Track list -->
+  <view class="section-head">
+    <text class="section-en">PROGRAMME</text>
+    <text class="section-zh serif">曲目</text>
+  </view>
+
+  <view
+    wx:for="{{tracks}}"
+    wx:key="no"
+    class="track {{index === selected ? 'track-on' : ''}}"
+    data-index="{{index}}"
+    bindtap="onSelectTrack"
+    hover-class="track-hover"
+    hover-stay-time="120"
+  >
+    <text class="track-roman serif">{{item.roman}}</text>
+    <view class="track-body">
+      <text class="track-title serif">{{item.title}}</text>
+      <text class="track-meta">{{item.composer}} · {{item.year}}</text>
+    </view>
+    <text class="track-mark">{{index === selected && performing ? '♪' : ''}}</text>
+  </view>
+
+  <text class="hint">在板上切换曲目后，在此点选对应曲目</text>
+
+  <!-- Footer -->
+  <text class="footer">曲目由控制板演奏，点按后请稍候</text>
+
+</view>

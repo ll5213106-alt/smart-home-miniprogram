@@ -1,0 +1,12 @@
+{
+  "description": "雅乐 · ESP8266 智能家居 / 音乐小程序",
+  "appid": "touristappid",
+  "urlCheck": false,
+  "compileType": "miniprogram",
+  "setting": {
+    "es6": true,
+    "postcss": true,
+    "minified": true
+  },
+  "libVersion": "2.0.0"
+}

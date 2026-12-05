@@ -1,0 +1,39 @@
+date: Mon Oct 19 10:47:06 CST 2026
+core: esp8266:esp8266@2.7.3 (same as classroom IDE), final version after review
+cmd: arduino-cli compile --fqbn esp8266:esp8266:nodemcuv2 --warnings all
+PubSubClient.cpp: In member function 'boolean PubSubClient::publish_P(const char*, const uint8_t*, unsigned int, boolean)':
+PubSubClient.cpp: 523:19: warning: comparison between signed and unsigned integer expressions [-Wsign-compare]
+     return (rc == expectedLength);
+                   ^
+Executable segment sizes:
+IROM   : 261096          - code in flash         (default or ICACHE_FLASH_ATTR) 
+IRAM   : 27988   / 32768 - code in IRAM          (ICACHE_RAM_ATTR, ISRs...) 
+DATA   : 1308  )         - initialized variables (global, static) in RAM/HEAP 
+RODATA : 1488  ) / 81920 - constants             (global, static) in RAM/HEAP 
+BSS    : 26112 )         - zeroed variables      (global, static) in RAM/HEAP 
+Sketch uses 291880 bytes (27%) of program storage space. Maximum is 1044464 bytes.
+Global variables use 28908 bytes (35%) of dynamic memory, leaving 53012 bytes for local variables. Maximum is 81920 bytes.
+exit=0
+
+date: Mon Oct 19 10:47:21 CST 2026
+core: esp8266:esp8266@3.1.2, final version after review
+PubSubClient.cpp: In member function 'boolean PubSubClient::publish_P(const char*, const uint8_t*, unsigned int, boolean)':
+PubSubClient.cpp: 523:16: warning: comparison of integer expressions of different signedness: 'unsigned int' and 'int' [-Wsign-compare]
+  523 |     return (rc == expectedLength);
+      |             ~~~^~~~~~~~~~~~~~~~~
+. Variables and constants in RAM (global, static), used 29980 / 80192 bytes (37%)
+║   SEGMENT  BYTES    DESCRIPTION
+╠══ DATA     1552     initialized variables
+╠══ RODATA   1652     constants       
+╚══ BSS      26776    zeroed variables
+. Instruction RAM (IRAM_ATTR, ICACHE_RAM_ATTR), used 60995 / 65536 bytes (93%)
+║   SEGMENT  BYTES    DESCRIPTION
+╠══ ICACHE   32768    reserved space for flash instruction cache
+╚══ IRAM     28227    code in IRAM    
+. Code in flash (default, ICACHE_FLASH_ATTR), used 263956 / 1048576 bytes (25%)
+║   SEGMENT  BYTES    DESCRIPTION
+╚══ IROM     263956   code in flash   
+exit=0
+
+date: Mon Oct 19 10:51:15 CST 2026
+core: esp8266:esp8266@3.1.2, final after 2 reviews (2.7.3 compile of the previous revision passed above; changes since are 2 small logic edits)
